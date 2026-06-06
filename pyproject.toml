@@ -1,0 +1,100 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cloakpilot-cli"
+version = "1.0.0"
+description = "🕵️ 终端隐形浏览器智能操控引擎 - 专为AI Agent设计的反检测浏览器自动化CLI工具"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "CloakPilot Team", email = "dev@cloakpilot.dev" }
+]
+keywords = [
+    "browser-automation",
+    "stealth",
+    "anti-detection",
+    "playwright",
+    "cli",
+    "tui",
+    "mcp",
+    "ai-agent",
+    "web-scraping",
+    "fingerprint"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP :: Browsers",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: System :: Systems Administration",
+]
+dependencies = [
+    "playwright>=1.40.0",
+    "typer>=0.12.0",
+    "rich>=13.0.0",
+    "textual>=0.52.0",
+    "pydantic>=2.5.0",
+    "pydantic-settings>=2.1.0",
+    "httpx>=0.25.0",
+    "fake-useragent>=1.4.0",
+    "python-dotenv>=1.0.0",
+    "loguru>=0.7.0",
+    "aiofiles>=23.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.7.0",
+    "pre-commit>=3.5.0",
+]
+
+[project.scripts]
+cloakpilot = "cloakpilot_cli.main:app"
+cpilot = "cloakpilot_cli.main:app"
+
+[project.urls]
+Homepage = "https://github.com/gitstq/CloakPilot-CLI"
+Documentation = "https://github.com/gitstq/CloakPilot-CLI#readme"
+Repository = "https://github.com/gitstq/CloakPilot-CLI"
+Issues = "https://github.com/gitstq/CloakPilot-CLI/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cloakpilot_cli"]
+
+[tool.black]
+line-length = 100
+target-version = ['py310']
+include = '\.pyi?$'
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+select = ["E", "F", "I", "N", "W", "UP", "B", "C4", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "--cov=src/cloakpilot_cli --cov-report=term-missing"
